@@ -1,0 +1,14 @@
+---
+description: STEP/build123d CAD workflows (not furniture Project Model)
+globs: "**/*.{step,stp,3mf,dxf}","**/cad/**/*.py","**/models/**/*.py"
+alwaysApply: false
+---
+
+# CAD (STEP / build123d)
+
+Load skill `cad` only for mechanical STEP/build123d work.
+
+- Units mm, XY base, +Z up, closed solids unless specified otherwise.
+- STEP is the primary artifact; DXF/STL/3MF are secondary.
+- Do not replace Furniture Core parts, nesting, or machining with build123d.
+- If the user wants furniture in the editor, implement it in Project Model + FastAPI + R3F, not this skill.

@@ -1,0 +1,690 @@
+{
+  "id": "project-001",
+  "name": "Demo Wardrobe 800",
+  "revision": 1,
+  "dirty": false,
+  "assemblies": [
+    {
+      "id": "A01",
+      "name": "Carcass",
+      "parent_id": null,
+      "part_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "hardware_ids": [
+        "HW01"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "P01",
+      "name": "Left Side",
+      "semantic_role": "side",
+      "assembly_id": "A01",
+      "geometry": {
+        "length": 1800.0,
+        "width": 400.0,
+        "thickness": 18.0
+      },
+      "transform": {
+        "x": 9.0,
+        "y": 200.0,
+        "z": 900.0,
+        "rx": 0.0,
+        "ry": 90.0,
+        "rz": 0.0
+      },
+      "material_id": "mat-egger-w1000",
+      "grain": "LENGTH",
+      "edges": {
+        "top": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        },
+        "bottom": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "left": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        },
+        "right": {
+          "material_id": null,
+          "thickness": 0.0
+        }
+      },
+      "operations": [
+        {
+          "id": "P01-H01",
+          "type": "HOLE",
+          "face": "A",
+          "x": 400.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H02",
+          "type": "HOLE",
+          "face": "A",
+          "x": 400.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H03",
+          "type": "HOLE",
+          "face": "A",
+          "x": 800.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H04",
+          "type": "HOLE",
+          "face": "A",
+          "x": 800.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H05",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1200.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H06",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1200.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H07",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1400.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P01-H08",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1400.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        }
+      ],
+      "constraints": [],
+      "visibility": true,
+      "locked": false,
+      "quantity": 1,
+      "color_override": null,
+      "texture_override": null
+    },
+    {
+      "id": "P02",
+      "name": "Right Side",
+      "semantic_role": "side",
+      "assembly_id": "A01",
+      "geometry": {
+        "length": 1800.0,
+        "width": 400.0,
+        "thickness": 18.0
+      },
+      "transform": {
+        "x": 791.0,
+        "y": 200.0,
+        "z": 900.0,
+        "rx": 0.0,
+        "ry": -90.0,
+        "rz": 0.0
+      },
+      "material_id": "mat-egger-w1000",
+      "grain": "LENGTH",
+      "edges": {
+        "top": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        },
+        "bottom": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "left": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        },
+        "right": {
+          "material_id": null,
+          "thickness": 0.0
+        }
+      },
+      "operations": [
+        {
+          "id": "P02-H01",
+          "type": "HOLE",
+          "face": "A",
+          "x": 400.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H02",
+          "type": "HOLE",
+          "face": "A",
+          "x": 400.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H03",
+          "type": "HOLE",
+          "face": "A",
+          "x": 800.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H04",
+          "type": "HOLE",
+          "face": "A",
+          "x": 800.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H05",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1200.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H06",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1200.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H07",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1400.0,
+          "y": 32.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        },
+        {
+          "id": "P02-H08",
+          "type": "HOLE",
+          "face": "A",
+          "x": 1400.0,
+          "y": 368.0,
+          "diameter": 5.0,
+          "width": null,
+          "length": null,
+          "depth": 12.0,
+          "offset": null,
+          "visible": true,
+          "notes": ""
+        }
+      ],
+      "constraints": [],
+      "visibility": true,
+      "locked": false,
+      "quantity": 1,
+      "color_override": null,
+      "texture_override": null
+    },
+    {
+      "id": "P03",
+      "name": "Bottom",
+      "semantic_role": "bottom",
+      "assembly_id": "A01",
+      "geometry": {
+        "length": 764.0,
+        "width": 400.0,
+        "thickness": 18.0
+      },
+      "transform": {
+        "x": 400.0,
+        "y": 200.0,
+        "z": 9.0,
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 0.0
+      },
+      "material_id": "mat-egger-w1000",
+      "grain": "LENGTH",
+      "edges": {
+        "top": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "bottom": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "left": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "right": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        }
+      },
+      "operations": [],
+      "constraints": [],
+      "visibility": true,
+      "locked": false,
+      "quantity": 1,
+      "color_override": null,
+      "texture_override": null
+    },
+    {
+      "id": "P04",
+      "name": "Top",
+      "semantic_role": "top",
+      "assembly_id": "A01",
+      "geometry": {
+        "length": 764.0,
+        "width": 400.0,
+        "thickness": 18.0
+      },
+      "transform": {
+        "x": 400.0,
+        "y": 200.0,
+        "z": 1791.0,
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 0.0
+      },
+      "material_id": "mat-egger-w1000",
+      "grain": "LENGTH",
+      "edges": {
+        "top": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "bottom": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "left": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "right": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        }
+      },
+      "operations": [],
+      "constraints": [],
+      "visibility": true,
+      "locked": false,
+      "quantity": 1,
+      "color_override": null,
+      "texture_override": null
+    },
+    {
+      "id": "P05",
+      "name": "Back",
+      "semantic_role": "back",
+      "assembly_id": "A01",
+      "geometry": {
+        "length": 764.0,
+        "width": 1764.0,
+        "thickness": 3.0
+      },
+      "transform": {
+        "x": 400.0,
+        "y": 398.5,
+        "z": 900.0,
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0
+      },
+      "material_id": "mat-hdf-3",
+      "grain": "NONE",
+      "edges": {
+        "top": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "bottom": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "left": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "right": {
+          "material_id": null,
+          "thickness": 0.0
+        }
+      },
+      "operations": [],
+      "constraints": [],
+      "visibility": true,
+      "locked": false,
+      "quantity": 1,
+      "color_override": null,
+      "texture_override": null
+    },
+    {
+      "id": "P06",
+      "name": "Shelf",
+      "semantic_role": "shelf",
+      "assembly_id": "A01",
+      "geometry": {
+        "length": 764.0,
+        "width": 395.0,
+        "thickness": 18.0
+      },
+      "transform": {
+        "x": 400.0,
+        "y": 198.5,
+        "z": 800.0,
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 0.0
+      },
+      "material_id": "mat-egger-w1000",
+      "grain": "LENGTH",
+      "edges": {
+        "top": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "bottom": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "left": {
+          "material_id": null,
+          "thickness": 0.0
+        },
+        "right": {
+          "material_id": "eb-abs-white-08",
+          "thickness": 0.8
+        }
+      },
+      "operations": [
+        {
+          "id": "P06-G01",
+          "type": "GROOVE",
+          "face": "B",
+          "x": 20.0,
+          "y": 197.5,
+          "diameter": null,
+          "width": 4.0,
+          "length": 724.0,
+          "depth": 2.0,
+          "offset": 8.0,
+          "visible": true,
+          "notes": ""
+        }
+      ],
+      "constraints": [],
+      "visibility": true,
+      "locked": false,
+      "quantity": 1,
+      "color_override": null,
+      "texture_override": null
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-egger-w1000",
+      "name": "EGGER W1000 ST9 White Premium",
+      "manufacturer": "EGGER",
+      "code": "W1000 ST9",
+      "type": "panel",
+      "thickness": 18.0,
+      "sheet_width": 2800.0,
+      "sheet_height": 2070.0,
+      "grain_direction": "LENGTH",
+      "texture": "melamine",
+      "color": "#F4F1EA",
+      "available_edge_bands": [
+        "eb-abs-white-08"
+      ],
+      "custom": false
+    },
+    {
+      "id": "mat-egger-h1180",
+      "name": "EGGER H1180 ST37 Natural Halifax Oak",
+      "manufacturer": "EGGER",
+      "code": "H1180 ST37",
+      "type": "panel",
+      "thickness": 18.0,
+      "sheet_width": 2800.0,
+      "sheet_height": 2070.0,
+      "grain_direction": "LENGTH",
+      "texture": "wood",
+      "color": "#C4A574",
+      "available_edge_bands": [
+        "eb-abs-oak-08"
+      ],
+      "custom": false
+    },
+    {
+      "id": "mat-hdf-3",
+      "name": "HDF Back 3mm White",
+      "manufacturer": "Generic",
+      "code": "HDF-3-W",
+      "type": "back",
+      "thickness": 3.0,
+      "sheet_width": 2800.0,
+      "sheet_height": 2070.0,
+      "grain_direction": "NONE",
+      "texture": "solid",
+      "color": "#EFEDE8",
+      "available_edge_bands": [],
+      "custom": false
+    },
+    {
+      "id": "eb-abs-white-08",
+      "name": "ABS White 0.8mm",
+      "manufacturer": "EGGER",
+      "code": "ABS-W-08",
+      "type": "edge_band",
+      "thickness": 0.8,
+      "sheet_width": 0.0,
+      "sheet_height": 0.0,
+      "grain_direction": "NONE",
+      "texture": "solid",
+      "color": "#F4F1EA",
+      "available_edge_bands": [],
+      "custom": false
+    },
+    {
+      "id": "eb-abs-oak-08",
+      "name": "ABS Oak 0.8mm",
+      "manufacturer": "EGGER",
+      "code": "ABS-O-08",
+      "type": "edge_band",
+      "thickness": 0.8,
+      "sheet_width": 0.0,
+      "sheet_height": 0.0,
+      "grain_direction": "NONE",
+      "texture": "wood",
+      "color": "#C4A574",
+      "available_edge_bands": [],
+      "custom": false
+    }
+  ],
+  "hardware": [
+    {
+      "id": "HW01",
+      "name": "Shelf pins Ø5",
+      "type": "shelf_pin",
+      "quantity": 16,
+      "part_ids": [
+        "P01",
+        "P02"
+      ],
+      "metadata": {}
+    }
+  ],
+  "constraints": [],
+  "manufacturing_profile": {
+    "id": "default",
+    "name": "Default production",
+    "default_kerf": 4.4,
+    "sheet_margin": 10.0,
+    "min_reusable_offcut": 100.0,
+    "allow_rotation": true,
+    "respect_grain": true,
+    "default_visible_edge": "ABS 0.8",
+    "default_hidden_edge": "none",
+    "default_construction_assumptions": "18mm panel carcass, 0.8mm ABS on visible edges"
+  },
+  "nesting_settings": {
+    "kerf": null,
+    "sheet_margin": null,
+    "min_reusable_offcut": null,
+    "allow_rotation": null,
+    "respect_grain": null
+  },
+  "metadata": {
+    "created_at": "2026-08-24T21:37:38.283729Z",
+    "updated_at": "2026-08-24T21:37:38.283738Z",
+    "units": "mm",
+    "notes": "Demo carcass generated as a starting project.",
+    "assumptions": [
+      {
+        "id": "asm-01",
+        "key": "carcass_thickness",
+        "value": "18 mm",
+        "provenance": "DEFAULT",
+        "message": "Carcass panels assumed 18 mm EGGER board.",
+        "entity_id": null
+      },
+      {
+        "id": "asm-02",
+        "key": "back_inset",
+        "value": "flush at rear",
+        "provenance": "ASSUMED",
+        "message": "Back panel assumed flush with rear edges, not rebated.",
+        "entity_id": "P05"
+      },
+      {
+        "id": "asm-03",
+        "key": "shelf_height",
+        "value": "800 mm",
+        "provenance": "USER_SPECIFIED",
+        "message": "Shelf centre height 800 mm from floor.",
+        "entity_id": "P06"
+      }
+    ]
+  },
+  "history": []
+}

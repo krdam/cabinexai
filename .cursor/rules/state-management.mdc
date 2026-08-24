@@ -1,0 +1,23 @@
+---
+description: TanStack Query v5 and Zustand v5 split for editor vs server state
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# State management
+
+Load skill `state-management`. Query v5 + Zustand v5 APIs only (`gcTime`, `useShallow`, no `useQuery` callbacks).
+
+- **Server / Project Model:** TanStack Query. Query keys include project identity + revision.
+- **UI-only:** Zustand (selection, camera, panel layout, transient gizmos).
+- Do not store canonical parts/materials in Zustand.
+- Select Zustand slices with `useShallow`; never return new objects from selectors without it.
+
+```ts
+// ❌ BAD — duplicates Project Model
+useStore.setState({ parts: response.parts });
+
+// ✅ GOOD
+const { data } = useQuery({ queryKey: ['project', id], queryFn: fetchProject });
+const selectedId = useEditorStore((s) => s.selectedPartId);
+```

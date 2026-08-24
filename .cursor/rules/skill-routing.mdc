@@ -1,0 +1,25 @@
+---
+description: Route work to installed project skills for FastAPI, R3F, MCP, CAD, and tests
+alwaysApply: true
+---
+
+# Skill routing
+
+Read the matching skill under `.agents/skills/` (also linked from `.cursor/skills/`) before writing code. Do not paste entire skill files into answers.
+
+| Work | Skill |
+|------|--------|
+| FastAPI, Pydantic, REST/SSE | `fastapi` |
+| MCP tools/resources/prompts | `mcp-builder` |
+| R3F / Drei / scene performance | `r3f-best-practices` |
+| BufferGeometry, custom meshes, instancing | `threejs-geometry` |
+| Typed React components/hooks | `typescript-react-patterns` |
+| TanStack Query v5 + Zustand v5 | `state-management` |
+| Playwright E2E/API/a11y | `playwright-skill` |
+| STEP/build123d mechanical CAD | `cad` |
+
+## Product constraints
+
+- Canonical furniture data lives in the **Project Model** (Furniture Core). GUI and MCP must not keep a second source of truth.
+- `cad` is for STEP/build123d mechanical CAD. Furniture parts, cut lists, nesting, and machining stay in Furniture Core, not build123d.
+- Server state: TanStack Query. Client/editor UI: Zustand. Do not duplicate Project Model in Zustand.

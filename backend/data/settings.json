@@ -1,0 +1,18 @@
+{
+  "production_profile": {
+    "id": "default",
+    "name": "Default production",
+    "default_kerf": 4.4,
+    "sheet_margin": 10.0,
+    "min_reusable_offcut": 100.0,
+    "allow_rotation": true,
+    "respect_grain": true,
+    "default_visible_edge": "ABS 0.8",
+    "default_hidden_edge": "none",
+    "default_construction_assumptions": "18mm panel carcass, 0.8mm ABS on visible edges"
+  },
+  "recent_projects": [
+    "project-001"
+  ],
+  "autosave_seconds": 20
+}

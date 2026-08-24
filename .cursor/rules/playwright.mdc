@@ -1,0 +1,15 @@
+---
+description: Playwright E2E and API test conventions
+globs: "**/*.{spec.ts,spec.tsx,e2e.ts,e2e.tsx}","**/e2e/**/*.{ts,tsx}","**/playwright.config.*"
+alwaysApply: false
+---
+
+# Playwright
+
+Load skill `playwright-skill`. Test only this app (local/staging you own).
+
+- `getByRole()` / user-facing locators, not CSS/XPath.
+- No `page.waitForTimeout()`. Use web-first `expect(locator)`.
+- `baseURL` in config; isolate tests; fixtures via `test.extend()`.
+- Mock third-party services only, never Furniture Core.
+- CI: retries `2`, traces `on-first-retry`; locally retries `0`.

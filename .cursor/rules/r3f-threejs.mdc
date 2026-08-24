@@ -1,0 +1,25 @@
+---
+description: React Three Fiber performance and Three.js geometry for the 3D editor
+globs: "**/*.{ts,tsx,jsx,js}"
+alwaysApply: false
+---
+
+# R3F + Three.js
+
+Load `r3f-best-practices` for scene/components; load `threejs-geometry` for BufferGeometry, custom meshes, instancing.
+
+- Never `setState` inside `useFrame`. Mutate refs.
+- Animate with `delta`, not a constant step.
+- Drei `useGLTF` / Suspense for assets; dispose geometries/materials you create.
+- Instance repeated parts (`InstancedMesh` / Drei `Instances`), do not mount one mesh per identical panel.
+- Viewport meshes are visualization of the Project Model, not the source of truth.
+
+```tsx
+// ❌ BAD
+useFrame(() => setX((x) => x + 0.01));
+
+// ✅ GOOD
+useFrame((_, delta) => {
+  meshRef.current.rotation.y += delta;
+});
+```

@@ -1,0 +1,15 @@
+---
+description: MCP server design for LLM furniture editing tools
+globs: backend/**/*mcp*,**/mcp/**/*.py,**/mcp/**/*.ts
+alwaysApply: false
+---
+
+# MCP
+
+Load skill `mcp-builder` when adding or changing MCP tools.
+
+- Tools mutate or read the **Project Model**, never a parallel scene graph.
+- Prefer API-coverage tools over opaque one-shot workflows; name with a consistent prefix (`furniture_create_part`, `furniture_list_parts`).
+- Schema-validate inputs; return actionable errors (what failed, how to fix).
+- Annotate tools: readOnly / destructive / idempotent / openWorld.
+- Evaluate with independent, verifiable questions after adding a tool surface.

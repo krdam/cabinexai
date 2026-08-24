@@ -1,0 +1,26 @@
+---
+description: FastAPI and Pydantic conventions for Furniture Core API
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# FastAPI
+
+Load skill `fastapi` before changing API, Pydantic models, or dependencies.
+
+- Use `Annotated[..., Depends(...)]`. Prefer return types over `response_model` unless public schema differs.
+- One HTTP operation per function. Do not use ellipsis or `RootModel`.
+- Router-level `prefix`, `tags`, and shared dependencies on `APIRouter`.
+- Async for I/O; sync only for CPU-bound work.
+- Prefer `fastapi dev` / `fastapi run` and HTTPX in tests.
+
+```python
+# ❌ BAD
+@app.get("/parts/{id}")
+def get_part(id: int = Path(...), db=Depends(get_db)): ...
+
+# ✅ GOOD
+@router.get("/parts/{part_id}")
+async def get_part(part_id: int, db: Annotated[Session, Depends(get_db)]) -> PartOut:
+    return await repo.get_part(part_id)
+```

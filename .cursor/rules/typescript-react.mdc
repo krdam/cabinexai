@@ -1,0 +1,28 @@
+---
+description: Type-safe React and TypeScript component patterns
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript + React
+
+Load skill `typescript-react-patterns`.
+
+- Function components, not `React.FC`. Type props with `interface`.
+- Type events as `React.MouseEvent<HTMLButtonElement>` (etc.), not `any`.
+- Custom hooks: explicit return types; generics when the hook is reusable.
+- Prefer discriminated unions over loose optional fields.
+
+```tsx
+// ❌ BAD
+const Panel: React.FC<{ data?: any }> = ({ data, children }) => ...
+
+// ✅ GOOD
+interface PanelProps {
+  title: string;
+  children: React.ReactNode;
+}
+function Panel({ title, children }: PanelProps) {
+  return <section aria-label={title}>{children}</section>;
+}
+```
