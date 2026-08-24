@@ -1,5 +1,5 @@
 ---
-description: Route work to installed project skills for FastAPI, R3F, MCP, CAD, and tests
+description: Route work to installed project skills for FastAPI, R3F, UI/UX, MCP, CAD, and tests
 alwaysApply: true
 ---
 
@@ -16,6 +16,7 @@ Read the matching skill under `.agents/skills/` (also linked from `.cursor/skill
 | Typed React components/hooks | `typescript-react-patterns` |
 | TanStack Query v5 + Zustand v5 | `state-management` |
 | Playwright E2E/API/a11y | `playwright-skill` |
+| Pages, components, a11y, typography, layout | `ui-ux-pro-max` |
 | STEP/build123d mechanical CAD | `cad` |
 
 ## Product constraints
@@ -23,3 +24,4 @@ Read the matching skill under `.agents/skills/` (also linked from `.cursor/skill
 - Canonical furniture data lives in the **Project Model** (Furniture Core). GUI and MCP must not keep a second source of truth.
 - `cad` is for STEP/build123d mechanical CAD. Furniture parts, cut lists, nesting, and machining stay in Furniture Core, not build123d.
 - Server state: TanStack Query. Client/editor UI: Zustand. Do not duplicate Project Model in Zustand.
+- GUI tokens and layout follow `design-system/ai-furniture-editor/` first. Use `ui-ux-pro-max` to implement and review, not to replace that system.

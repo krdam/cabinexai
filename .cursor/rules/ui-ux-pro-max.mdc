@@ -1,0 +1,22 @@
+---
+description: UI/UX Pro Max for editor chrome, a11y, layout, and design tokens
+globs: "**/*.{tsx,jsx,css,html}","design-system/**/*.md"
+alwaysApply: false
+---
+
+# UI / UX
+
+Load skill `ui-ux-pro-max` before designing or changing visible UI.
+
+- Source of truth for tokens: `design-system/ai-furniture-editor/` (page files override `MASTER.md`). Do not generate a competing palette.
+- Search locally, not via `CLAUDE_PLUGIN_ROOT`:
+
+```bash
+python3 .agents/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain ux
+python3 .agents/skills/ui-ux-pro-max/scripts/search.py "<query>" --stack react
+```
+
+- New page/system look: `--design-system` only if no matching design-system file exists.
+- Priority: a11y → touch/keyboard → performance → layout → type/color.
+- 3D viewport: `r3f-best-practices`. This skill covers panels, forms, lists, and chrome around the canvas.
+- Contrast 4.5:1, labels on icon-only controls, visible focus, `prefers-reduced-motion`.

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-furniture-editor": {
+      "command": "/home/dima/projects/cabinexai/backend/.venv/bin/python",
+      "args": ["-m", "app.mcp"],
+      "cwd": "/home/dima/projects/cabinexai/backend",
+      "env": {
+        "FURNITURE_API": "http://127.0.0.1:8001"
+      }
+    }
+  }
+}

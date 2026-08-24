@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from copy import deepcopy
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
-from app.domain.demo import default_materials
+from app.api.context import mutation_source
 from app.domain.models import (
     DrawingMode,
     EdgeSpec,
@@ -31,6 +30,12 @@ from app.persistence.store import store
 from app.validation import validate_project
 
 router = APIRouter()
+
+
+def dump_project(project: Project) -> dict:
+    data = project.model_dump(mode="json")
+    data["overall"] = overall_dimensions(project)
+    return data
 
 
 class WsHub:
@@ -67,7 +72,7 @@ async def _on_event(evt) -> None:
             "revision": evt.revision,
             "source": evt.source,
             "changed_entities": evt.changed_entities,
-            "project": store.get(evt.project_id).model_dump(mode="json"),
+            "project": dump_project(store.get(evt.project_id)),
         },
     )
 
@@ -75,8 +80,9 @@ async def _on_event(evt) -> None:
 bus.subscribe("project.updated", _on_event)
 
 
-def _src(header: str | None) -> MutationSource:
-    if header and header.upper() == "LLM":
+def _src(_header: str | None = None) -> MutationSource:
+    raw = (_header or mutation_source.get() or "USER").upper()
+    if raw == "LLM":
         return MutationSource.LLM
     return MutationSource.USER
 
@@ -144,13 +150,13 @@ def list_projects():
 @router.post("/projects")
 def create_project(name: str = "Untitled", empty: bool = False):
     p = store.create_empty(name) if empty else store.create(name)
-    return p.model_dump(mode="json")
+    return dump_project(p)
 
 
 @router.get("/projects/{project_id}")
 def get_project(project_id: str):
     try:
-        return store.get(project_id).model_dump(mode="json")
+        return dump_project(store.get(project_id))
     except KeyError:
         raise HTTPException(404, "Project not found.")
 
@@ -158,7 +164,7 @@ def get_project(project_id: str):
 @router.post("/projects/{project_id}/save")
 def save_project(project_id: str):
     try:
-        return store.save(project_id).model_dump(mode="json")
+        return dump_project(store.save(project_id))
     except KeyError:
         raise HTTPException(404, "Project not found.")
 
@@ -166,7 +172,7 @@ def save_project(project_id: str):
 @router.post("/projects/{project_id}/save-as")
 def save_as(project_id: str, name: str):
     try:
-        return store.save_as(project_id, name).model_dump(mode="json")
+        return dump_project(store.save_as(project_id, name))
     except KeyError:
         raise HTTPException(404, "Project not found.")
 
@@ -176,7 +182,7 @@ def dims(project_id: str):
     return overall_dimensions(store.get(project_id))
 
 
-@router.websocket("/ws/projects/{project_id}")
+@router.websocket("/realtime/projects/{project_id}")
 async def ws_project(websocket: WebSocket, project_id: str):
     await hub.connect(project_id, websocket)
     try:
@@ -184,7 +190,7 @@ async def ws_project(websocket: WebSocket, project_id: str):
             {
                 "event": "hello",
                 "project_id": project_id,
-                "project": store.get(project_id).model_dump(mode="json"),
+                "project": dump_project(store.get(project_id)),
             }
         )
         while True:
@@ -222,7 +228,7 @@ async def create_part(project_id: str, body: PartCreate, x_source: str | None = 
         updated = await store.mutate(project_id, _src(x_source), "part:new", "create", fn)
     except KeyError:
         raise HTTPException(404, "Project not found.")
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.patch("/projects/{project_id}/parts/{part_id}")
@@ -257,7 +263,7 @@ async def patch_part(project_id: str, part_id: str, body: PartPatch, x_source: s
         new_value=body.model_dump(exclude_unset=True),
         changed=[f"part:{part_id}"],
     )
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.post("/projects/{project_id}/parts/{part_id}/duplicate")
@@ -278,7 +284,7 @@ async def duplicate_part(project_id: str, part_id: str, x_source: str | None = N
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"part:{part_id}", "duplicate", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.delete("/projects/{project_id}/parts/{part_id}")
@@ -292,7 +298,7 @@ async def delete_part(project_id: str, part_id: str, x_source: str | None = None
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"part:{part_id}", "delete", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.post("/projects/{project_id}/parts/{part_id}/edge")
@@ -310,7 +316,7 @@ async def set_edge(project_id: str, part_id: str, body: EdgePatch, x_source: str
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"part:{part_id}", "set_edge_band", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.get("/projects/{project_id}/operations")
@@ -349,7 +355,7 @@ async def create_op(project_id: str, part_id: str, body: OpCreate, x_source: str
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"part:{part_id}", "operation.create", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.patch("/projects/{project_id}/parts/{part_id}/operations/{op_id}")
@@ -367,7 +373,7 @@ async def patch_op(project_id: str, part_id: str, op_id: str, body: dict, x_sour
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"operation:{op_id}", "update", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.delete("/projects/{project_id}/parts/{part_id}/operations/{op_id}")
@@ -380,7 +386,7 @@ async def delete_op(project_id: str, part_id: str, op_id: str, x_source: str | N
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"operation:{op_id}", "delete", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.get("/materials")
@@ -438,7 +444,7 @@ async def assign_material(project_id: str, part_id: str, material_id: str, x_sou
         return p
 
     updated = await store.mutate(project_id, _src(x_source), f"part:{part_id}", "set_material", fn)
-    return updated.model_dump(mode="json")
+    return dump_project(updated)
 
 
 @router.get("/projects/{project_id}/validation")
@@ -525,7 +531,7 @@ async def undo(project_id: str):
         await bus.publish(
             ProjectEvent(project_id=project_id, revision=p.revision, source="USER", changed_entities=["history"])
         )
-        return p.model_dump(mode="json")
+        return dump_project(p)
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -539,7 +545,7 @@ async def redo(project_id: str):
         await bus.publish(
             ProjectEvent(project_id=project_id, revision=p.revision, source="USER", changed_entities=["history"])
         )
-        return p.model_dump(mode="json")
+        return dump_project(p)
     except ValueError as e:
         raise HTTPException(400, str(e))
 

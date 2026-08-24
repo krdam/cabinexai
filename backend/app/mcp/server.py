@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import json
 import os
 from typing import Any
 
 import httpx
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-API = os.environ.get("FURNITURE_API", "http://127.0.0.1:8000")
-mcp = FastMCP("ai-furniture-editor")
+API = os.environ.get("FURNITURE_API", "http://127.0.0.1:8001")
+mcp = MCPServer("ai-furniture-editor")
 
 
 def _client() -> httpx.Client:
